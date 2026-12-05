@@ -1,0 +1,35 @@
+cron: "0 */2 * * *"
+runOnStart: true
+
+api:
+  port: 8080
+  darkMode: true
+
+origin:
+  url: http://192.168.88.3:80
+  username: <ORIGIN_USERNAME>
+  password: <ORIGIN_PASSWORD>
+
+replicas:
+  - url: http://192.168.88.33:80
+    username: <REPLICA_USERNAME>
+    password: <REPLICA_PASSWORD>
+
+features:
+  dns:
+    rewrites: true
+    accessLists: false
+    serverConfig: false
+  dhcp:
+    serverConfig: false
+    staticLeases: false
+  clientSettings: false
+  services: true
+  filters:
+    blacklist: true
+    whitelist: true
+    userRules: true
+  protectionStatus: false
+  queryLogConfig: false
+  statsConfig: false
+  tlsConfig: false
